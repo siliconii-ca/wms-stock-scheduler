@@ -92,8 +92,8 @@ wms_stock_hitory/
 ```env
 # DB 설정 (SQL Server)
 DB_TYPE=mssql
-DB_HOST=211.111.24.245
-DB_PORT=37729
+DB_HOST=192.168.100.120
+DB_PORT=1433
 DB_NAME=CMSGLOBAL
 DB_USER=your_username
 DB_PASSWORD=your_password
