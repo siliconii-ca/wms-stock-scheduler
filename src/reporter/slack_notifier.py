@@ -38,6 +38,17 @@ class SlackNotificationService:
         self.base_url = os.getenv("COMMON_API_PATH", "")
         if not self.base_url:
             logger.warning("COMMON_API_PATH 환경변수가 설정되지 않았습니다.")
+        # 공통 API 인증 키 — 공통 API 가 /api/slack 도 x-api-key 를 검사한다(CMSH-1204).
+        # 값은 서버 config.env 에만 둔다. 없으면 헤더를 붙이지 않는다.
+        self.api_key = os.getenv("COMMON_API_KEY", "")
+        if not self.api_key:
+            logger.warning("COMMON_API_KEY 환경변수가 설정되지 않았습니다.")
+
+    def _headers(self) -> Dict[str, str]:
+        headers = {"Content-Type": "application/json; charset=utf-8"}
+        if self.api_key:
+            headers["x-api-key"] = self.api_key
+        return headers
 
     def send_channel_message(self, payload_items: List[Dict[str, Any]]) -> Dict[str, Any]:
         """
@@ -73,7 +84,7 @@ class SlackNotificationService:
             response = requests.post(
                 url,
                 json=payload_items,
-                headers={"Content-Type": "application/json; charset=utf-8"},
+                headers=self._headers(),
                 timeout=30,
                 verify=False  # SSL 인증서 검증 비활성화
             )
