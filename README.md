@@ -92,8 +92,11 @@ REPORT_MINUTE=30
 ```env
 SEND_SLACK_NOTIFICATION=true
 COMMON_API_PATH=https://your-api.com
+COMMON_API_KEY=                         # 공통 API 인증 키(x-api-key) — 서버 config.env 에만 넣는다
 SLACK_CHANNEL_TYPE=daily-stock-report   # 운영. 테스트 시에는 test
 ```
+
+- `COMMON_API_KEY` 는 공통 API 가 `/api/slack` 요청도 키를 검사하면서 필요해졌습니다. 비어 있으면 헤더 없이 보내고 공통 API 가 401 로 거절합니다. 키 값은 이 레포(공개)에 적지 않습니다.
 
 - `SLACK_CHANNEL_TYPE` 은 공통 API 가 메시지를 전송할 슬랙 채널을 결정하는 키입니다.
 - 운영 값 `daily-stock-report` 는 **재고동기화 채널**에 연결돼 있어야 합니다. (공통 API 측 채널 매핑 설정 필요)
